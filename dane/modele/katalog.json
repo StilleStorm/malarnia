@@ -1,0 +1,128 @@
+[
+	{
+		"id": "okragla",
+		"kolejnosc": 0,
+		"nazwa": "okrągła",
+		"typ": "glowa"
+	},
+	{
+		"id": "szeroka",
+		"kolejnosc": 1,
+		"nazwa": "szeroka",
+		"typ": "glowa"
+	},
+	{
+		"id": "podluzna",
+		"kolejnosc": 2,
+		"nazwa": "podłużna",
+		"typ": "glowa"
+	},
+	{
+		"id": "krotka",
+		"kolejnosc": 3,
+		"nazwa": "krótka",
+		"typ": "wlosy"
+	},
+	{
+		"id": "przedzialek",
+		"kolejnosc": 4,
+		"nazwa": "przedziałek",
+		"typ": "wlosy"
+	},
+	{
+		"id": "czupryna",
+		"kolejnosc": 5,
+		"nazwa": "czupryna",
+		"typ": "wlosy"
+	},
+	{
+		"id": "zaczesane",
+		"kolejnosc": 6,
+		"nazwa": "zaczesane",
+		"typ": "wlosy"
+	},
+	{
+		"id": "loki",
+		"kolejnosc": 7,
+		"nazwa": "loki",
+		"typ": "wlosy"
+	},
+	{
+		"id": "wianuszek",
+		"kolejnosc": 8,
+		"nazwa": "wianuszek",
+		"typ": "wlosy"
+	},
+	{
+		"id": "bob",
+		"kolejnosc": 9,
+		"nazwa": "bob",
+		"typ": "wlosy"
+	},
+	{
+		"id": "kok",
+		"kolejnosc": 10,
+		"nazwa": "kok",
+		"typ": "wlosy"
+	},
+	{
+		"id": "kitka",
+		"kolejnosc": 11,
+		"nazwa": "kitka",
+		"typ": "wlosy"
+	},
+	{
+		"id": "dlugie",
+		"kolejnosc": 12,
+		"nazwa": "długie",
+		"typ": "wlosy"
+	},
+	{
+		"id": "warkocze",
+		"kolejnosc": 13,
+		"nazwa": "warkocze",
+		"typ": "wlosy"
+	},
+	{
+		"id": "afro",
+		"kolejnosc": 14,
+		"nazwa": "afro",
+		"typ": "wlosy"
+	},
+	{
+		"id": "zwykla",
+		"kolejnosc": 15,
+		"nazwa": "zwykła",
+		"typ": "cialo"
+	},
+	{
+		"id": "niska",
+		"kolejnosc": 16,
+		"nazwa": "niska",
+		"typ": "cialo"
+	},
+	{
+		"id": "wysoka",
+		"kolejnosc": 17,
+		"nazwa": "wysoka",
+		"typ": "cialo"
+	},
+	{
+		"id": "szeroka",
+		"kolejnosc": 18,
+		"nazwa": "szeroka",
+		"typ": "cialo"
+	},
+	{
+		"id": "drobna",
+		"kolejnosc": 19,
+		"nazwa": "drobna",
+		"typ": "cialo"
+	},
+	{
+		"id": "testowe",
+		"kolejnosc": 20,
+		"nazwa": "biurko (tymczasowe)",
+		"typ": "biurka"
+	}
+]

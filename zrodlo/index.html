@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Malarnia BAU</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;overflow:hidden;background:#1c1b26;color:#eee;font:14px system-ui,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh}
+button{font:inherit;color:inherit;background:#34324a;border:2px solid transparent;border-radius:8px;min-height:36px;padding:0 10px}
+button.on{border-color:#ffd25e;background:#4a4668}
+button:disabled{opacity:.35}
+.pas{display:flex;gap:5px;padding:4px 6px;align-items:center;flex:none}
+.przewijany{overflow-x:auto;scrollbar-width:none}
+.przewijany>*{flex:none}
+#nazwa{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#srodek{flex:1;min-height:0;display:flex;flex-direction:column;gap:3px}
+#widok{position:relative;flex:1.2;min-height:0;min-width:0;overflow:hidden}
+#scena,#szablon{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+#przyciski3d{position:absolute;left:6px;top:6px;bottom:6px;display:flex;flex-flow:column wrap;align-content:flex-start;gap:5px;pointer-events:none}
+#przyciski3d button{pointer-events:auto;width:68px;padding:2px 3px;font-size:13px;line-height:1.1}
+#przyciski3d button{opacity:.92;overflow-wrap:anywhere}
+#gra{position:absolute;right:6px;top:6px;width:96px;height:96px;image-rendering:pixelated;border:1px solid #555;border-radius:6px;background:#2e2c40}
+#karta{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;background:#15141d}
+body.tylko-model #karta,body.tylko-szablon #widok{display:none}
+#odcienie button{flex:1;min-width:0;padding:0;height:36px}
+#rzedy button{width:30px;min-height:30px;padding:0;border-radius:15px}
+#komunikat{position:fixed;left:8px;right:8px;top:52px;background:#000d;border-radius:8px;padding:10px;text-align:center;display:none;z-index:9}
+#menu{position:fixed;inset:0;background:#1c1b26;z-index:5;overflow-y:auto;padding:10px;display:none}
+#menu h3{margin:14px 0 6px;font-size:15px}
+#menu .wiersz{display:flex;gap:6px;margin:5px 0}
+#menu .wiersz button:first-child{flex:1;text-align:left}
+#menu input{width:100%;font:inherit;color:inherit;background:#2a2838;border:1px solid #555;border-radius:8px;padding:9px;margin:3px 0;user-select:text}
+#menu button{margin:2px 0}
+#menu .naglowek{display:flex;gap:12px;align-items:center;font-size:17px}
+#menu button.tekstura{flex:1;display:flex;gap:10px;align-items:center;padding:6px 8px}
+#menu .tekstura canvas{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;flex:none}
+#menu .wiersz button{min-height:48px}
+#menu .wiersz button:first-child:not(.tekstura){text-align:center}
+#menu .wiersz button:nth-child(2){flex:none}
+#menu .wiersz button:not(.tekstura):first-child+button:not(:only-child){flex:1}
+#menu .wiersz button:not(.tekstura){flex:1}
+#menu .wiersz button.tekstura+button{flex:none}
+#menu button.pozycja{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 12px;min-height:56px}
+.pozycja>span:first-child{font-size:20px;width:26px;text-align:center}
+.pozycja small{display:block;opacity:.7}
+#menu .tekstura small{display:block;opacity:.7;text-align:left}
+#menu .tekstura b{display:block;text-align:left}
+#menu .siatka{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#menu .siatka button{min-height:48px;width:100%}
+#menu .siatka img{width:96px;height:96px;image-rendering:pixelated;display:block;margin:0 auto}
+#menu .siatka small{display:block;opacity:.7}
+#menu .siatka .kafel{display:flex;flex-direction:column;gap:3px}
+#menu textarea{width:100%;background:#2a2839;color:inherit;border:1px solid #555;border-radius:8px;padding:8px;font:inherit}
+#menu .uwaga{border:1px solid #ffd25e;border-radius:8px;padding:8px;margin:6px 0}
+#menu button.maly{flex:none!important;font-size:12px;min-height:32px!important;opacity:.8}
+#menu .siatka button.on{outline:2px solid #ffd25e}
+#menu .zakladki{flex-wrap:wrap}
+#menu .zakladki button{flex:1!important;min-height:40px}
+@media (orientation:landscape){ /* poziomo: model obok szablonu, niższe paski */
+  #srodek{flex-direction:row}
+  button{min-height:28px;border-radius:6px;padding:0 8px}
+  .pas{padding:2px 6px}
+  #odcienie button{height:26px;min-height:26px}
+  #rzedy button{width:24px;min-height:24px}
+  #rzedy{padding-bottom:3px!important}
+  #gra{width:72px;height:72px}
+}
+</style>
+</head>
+<body>
+<div class="pas">
+  <button id="bMenu">☰</button><button id="nazwa"></button>
+  <button id="bCofnij">↶</button><button id="bPonow">↷</button><button id="bUklad">⬒</button><button id="bSync">⟳ Sync</button>
+</div>
+<div class="pas">
+  <button id="eGlowa">Głowa</button><button id="eWlosy">Włosy</button><button id="eCialo">Ciało</button><button id="eInne"></button>
+  <div class="pas przewijany" id="miny" style="flex:1;min-width:0;padding:0"></div>
+</div>
+<div id="srodek">
+<div id="widok">
+  <canvas id="scena"></canvas>
+  <div id="przyciski3d">
+    <button id="bSwiatlo">Światło</button><button id="b50">50°</button><button id="bModel"></button><button id="bDodatek">Pokaż włosy</button><button id="bFryzura"></button><button id="bCialo">Pokaż ciało</button><button id="bSylwetka"></button>
+    <button id="bObrot">Obracaj</button><button id="bPrzod">Przód</button>
+  </div>
+  <canvas id="gra" width="48" height="48"></canvas>
+</div>
+<div id="karta"><canvas id="szablon"></canvas></div>
+</div>
+<div class="pas przewijany">
+  <button data-n="olowek">Ołówek</button><button data-n="gumka">Gumka</button><button data-n="wiadro">Wiadro</button>
+  <button data-n="pipeta">Pipeta</button><button id="bRozmiar">1 px</button><button id="bBezCienia">Bez cienia</button>
+  <button id="bLustro">Lustro</button><button id="bSiatka">Siatka</button>
+</div>
+<div class="pas" id="odcienie" style="gap:2px"></div>
+<div class="pas przewijany" id="rzedy" style="padding-bottom:calc(6px + env(safe-area-inset-bottom))"></div>
+<div id="komunikat"></div>
+<div id="menu"></div>
+<script>
+/*DANE*/
+/*SYNC*/
+/*APP*/
+</script>
+</body>
+</html>

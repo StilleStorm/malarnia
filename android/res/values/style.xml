@@ -1,0 +1,7 @@
+<resources>
+  <style name="Ciemny" parent="android:Theme.Material.NoActionBar">
+    <item name="android:statusBarColor">#1c1b26</item>
+    <item name="android:navigationBarColor">#1c1b26</item>
+    <item name="android:windowBackground">@android:color/black</item>
+  </style>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pl.stillestorm.malarnia">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <application android:label="Malarnia BAU" android:icon="@drawable/ikona" android:theme="@style/Ciemny" android:allowBackup="false">
+    <activity android:name=".Glowna" android:exported="true" android:windowSoftInputMode="adjustResize"
+        android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
