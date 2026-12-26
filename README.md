@@ -1,6 +1,6 @@
 # Malarnia
 
-Wewnętrzne narzędzie Stille Storm Studio do malowania tekstur na modelach 3D (gra Business As Usual). Nie publikujemy.
+Narzędzie Stille Storm Studio do malowania tekstur na modelach 3D (gra Business As Usual). Repo jest publiczne; licencji jeszcze nie wybraliśmy.
 
 - `malarnia.html`: cała aplikacja w jednym pliku (telefon i przeglądarka na komputerze). Składa ją `python3 zbuduj.py` ze `zrodlo/`.
 - Android: `android/zbuduj.sh` → `android/wynik/malarnia.apk` (podpis kluczem deweloperskim tego komputera).
